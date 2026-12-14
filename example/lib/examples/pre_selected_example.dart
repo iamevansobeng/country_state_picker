@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 /// Demonstrates [initialCountry] and [initialState].
 /// Pass a country name or ISO2 code, and a state name or state code.
 class PreSelectedExample extends StatefulWidget {
-  const PreSelectedExample({Key? key}) : super(key: key);
+  const PreSelectedExample({super.key});
 
   @override
   State<PreSelectedExample> createState() => _PreSelectedExampleState();

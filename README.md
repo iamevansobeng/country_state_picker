@@ -1,6 +1,8 @@
 ### Description
 
-A Flutter package that lets users select a country and state/region using searchable dropdowns. Supports iOS, Android, and Web.
+A Flutter package that lets users select a country and state/region, using dropdowns or an optional searchable bottom sheet. Supports iOS, Android, and Web.
+
+Requires Flutter 3.35 or newer.
 
 ---
 
@@ -21,7 +23,8 @@ A Flutter package that lets users select a country and state/region using search
 - Disable / read-only mode
 - Filter the country list to a custom subset
 - Validate country and state on form submission
-- Fast — country data is cached after the first load
+- Optional search sheet: find countries by name, ISO2 or ISO3 code, and states by name or code
+- Small and fast: ~270 KB of bundled data, loaded once and shared by every picker
 
 ### Parameters
 
@@ -33,14 +36,17 @@ A Flutter package that lets users select a country and state/region using search
 | `initialState`     |    ❌    |          —           |      `String?`       | Pre-select a state by name or state code. Requires `initialCountry` |
 | `showStateField`   |    ❌    |        `true`        |        `bool`        | Set to `false` to hide the state dropdown (country-only mode)       |
 | `enabled`          |    ❌    |        `true`        |        `bool`        | Set to `false` to make both dropdowns read-only                     |
-| `countryFilter`    |    ❌    |          —           |   `List<String>?`    | Limit the country list to specific countries by name or ISO2 code   |
+| `countryFilter`    |    ❌    |          —           |   `List<String>?`    | Limit the country list to specific countries by name or ISO2 code (case-insensitive) |
+| `searchable`       |    ❌    |       `false`        |        `bool`        | Open a searchable bottom sheet instead of a dropdown                |
+| `searchHintText`   |    ❌    |       "Search"       |      `String?`       | Placeholder for the search box                                      |
+| `noSearchResultsText` |  ❌    |     "No results"     |      `String?`       | Shown when a search matches nothing                                 |
 | `countryLabel`     |    ❌    |   Label("Country")   |      `Widget?`       | Widget rendered above the country dropdown                          |
 | `stateLabel`       |    ❌    |    Label("State")    |      `Widget?`       | Widget rendered above the state dropdown                            |
 | `countryHintText`  |    ❌    |   "Choose Country"   |      `String?`       | Hint text for the country dropdown                                  |
 | `stateHintText`    |    ❌    |    "Choose State"    |      `String?`       | Hint text for the state dropdown                                    |
 | `noStateFoundText` |    ❌    |  "No States Found"   |      `String?`       | Shown when the selected country has no states                       |
-| `countryValidator` |    ❌    |          —           | `ValidatorFunction?` | Validate country selection on form submit                           |
-| `stateValidator`   |    ❌    |          —           | `ValidatorFunction?` | Validate state selection on form submit                             |
+| `countryValidator` |    ❌    |          —           | `ValidatorFunction?` | Validate the country on form submit. Gets the country name or `null`; return an error or `null` |
+| `stateValidator`   |    ❌    |          —           | `ValidatorFunction?` | Validate the state on form submit. Gets the state name or `null`; return an error or `null`     |
 | `onCountryTap`     |    ❌    |          —           |   `VoidCallback?`    | Called when the country dropdown is tapped                          |
 | `onStateTap`       |    ❌    |          —           |   `VoidCallback?`    | Called when the state dropdown is tapped                            |
 | `inputDecoration`  |    ❌    |    built-in style    |  `InputDecoration?`  | Custom decoration applied to both dropdowns                         |
@@ -101,6 +107,21 @@ A Flutter package that lets users select a country and state/region using search
    )
    ```
 
+6. Searchable picker with validation
+
+   ```dart
+   Form(
+     key: _formKey,
+     child: CountryStatePicker(
+       searchable: true,
+       countryValidator: (v) => v == null ? 'Pick a country' : null,
+       stateValidator:   (v) => v == null ? 'Pick a state'   : null,
+       onCountryChanged: (ct) => setState(() => _country = ct),
+       onStateChanged:   (st) => setState(() => _state   = st),
+     ),
+   )
+   ```
+
 ---
 
 ### Todo
@@ -112,4 +133,5 @@ A Flutter package that lets users select a country and state/region using search
 - [x] Country-only mode
 - [x] Read-only / disabled mode
 - [x] Country filter
+- [x] Searchable picker
 - [ ] Select City

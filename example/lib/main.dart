@@ -4,13 +4,14 @@ import 'examples/basic_example.dart';
 import 'examples/country_only_example.dart';
 import 'examples/filtered_example.dart';
 import 'examples/pre_selected_example.dart';
+import 'examples/searchable_example.dart';
 
 void main() {
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +19,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'CountryStatePicker Examples',
       home: DefaultTabController(
-        length: 4,
+        length: 5,
         child: Scaffold(
           appBar: AppBar(
             title: const Text('CountryStatePicker Examples'),
@@ -29,6 +30,7 @@ class MyApp extends StatelessWidget {
                 Tab(text: 'Pre-selected'),
                 Tab(text: 'Country Only'),
                 Tab(text: 'Filtered'),
+                Tab(text: 'Searchable'),
               ],
             ),
           ),
@@ -38,6 +40,7 @@ class MyApp extends StatelessWidget {
               PreSelectedExample(),
               CountryOnlyExample(),
               FilteredExample(),
+              SearchableExample(),
             ],
           ),
         ),
