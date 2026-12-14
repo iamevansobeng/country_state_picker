@@ -135,3 +135,19 @@ Requires Flutter 3.35 or newer.
 - [x] Country filter
 - [x] Searchable picker
 - [ ] Select City
+
+---
+
+### Releasing
+
+Publishing to pub.dev is automated by [`.github/workflows/publish.yml`](.github/workflows/publish.yml).
+
+1. Bump `version:` in `pubspec.yaml` and add a matching entry to `CHANGELOG.md`.
+2. Merge the change to `stable` (CI must pass).
+3. Tag the merge commit on `stable` and push the tag:
+
+   ```bash
+   git tag vX.Y.Z && git push origin vX.Y.Z
+   ```
+
+The tag must equal the pubspec version with a `v` prefix (`v0.3.0` for `version: 0.3.0`), or the workflow stops before publishing.

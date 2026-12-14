@@ -1,0 +1,55 @@
+# Publishes to pub.dev when a version tag (e.g. v0.3.0) is pushed.
+#
+# Uses pub.dev automated publishing (GitHub OIDC, no stored secrets):
+# https://dart.dev/tools/pub/automated-publishing
+# pub.dev only accepts runs started by a tag push, and the tag must match the
+# pattern configured on the package admin page (v{{version}}).
+name: Publish to pub.dev
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+*'
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Required to mint the OIDC token pub.dev verifies.
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check tag matches pubspec version
+        run: |
+          tag_version="${GITHUB_REF_NAME#v}"
+          pubspec_version="$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | tr -d "\"'[:space:]")"
+          echo "Tag version:     $tag_version"
+          echo "pubspec version: $pubspec_version"
+          if [ "$tag_version" != "$pubspec_version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version: $pubspec_version in pubspec.yaml"
+            exit 1
+          fi
+
+      # setup-dart writes the pub.dev OIDC credentials; the Flutter SDK set up
+      # after it reuses them for `flutter pub publish`.
+      - uses: dart-lang/setup-dart@v1
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.35.x
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run tests
+        run: flutter test
+
+      - name: Publish
+        run: flutter pub publish --force
