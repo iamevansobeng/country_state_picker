@@ -52,22 +52,26 @@ class Country {
   });
 
   /// Creates a [Country] from JSON.
+  ///
+  /// Missing or null fields become empty strings rather than throwing, so one
+  /// incomplete record cannot stop the whole list from loading.
   factory Country.fromJson(Map<String, dynamic> json) {
-    var states = <State>[];
-    // Iterate over JSON to create states for the country.
-    json["states"].forEach((st) => states.add(State.fromJson(st)));
+    String str(String key) => json[key] as String? ?? '';
     return Country(
-      states: states,
-      region: json["region"] as String,
-      name: json["name"] as String,
-      iso2: json["iso2"] as String,
-      iso3: json["iso3"] as String,
-      phoneCode: json["phone_code"] as String,
-      currencyName: json["currency_name"] as String,
-      currencySymbol: json["currency_symbol"] as String,
-      tld: json["tld"] as String,
-      emoji: json["emoji"] as String,
-      emojiU: json["emojiU"] as String,
+      states: [
+        for (final st in json['states'] as List? ?? const [])
+          State.fromJson(st as Map<String, dynamic>),
+      ],
+      region: str('region'),
+      name: str('name'),
+      iso2: str('iso2'),
+      iso3: str('iso3'),
+      phoneCode: str('phone_code'),
+      currencyName: str('currency_name'),
+      currencySymbol: str('currency_symbol'),
+      tld: str('tld'),
+      emoji: str('emoji'),
+      emojiU: str('emojiU'),
     );
   }
 }

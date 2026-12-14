@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 /// Basic usage — user picks country and state freely.
 class BasicExample extends StatefulWidget {
-  const BasicExample({Key? key}) : super(key: key);
+  const BasicExample({super.key});
 
   @override
   State<BasicExample> createState() => _BasicExampleState();

@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 /// [showStateField]: false hides the state dropdown entirely.
 /// [enabled]: false makes the picker read-only — useful for review screens.
 class CountryOnlyExample extends StatefulWidget {
-  const CountryOnlyExample({Key? key}) : super(key: key);
+  const CountryOnlyExample({super.key});
 
   @override
   State<CountryOnlyExample> createState() => _CountryOnlyExampleState();

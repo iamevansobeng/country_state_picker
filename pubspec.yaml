@@ -1,12 +1,13 @@
 name: country_state_picker
-description: A Flutter country and state/region picker with searchable dropdowns for iOS, Android, and Web.
-version: 0.1.2
+description: A Flutter country and state/region picker with dropdowns or an optional searchable sheet. Works on iOS, Android, and Web.
+version: 0.2.0
 homepage: https://github.com/iamevansobeng/country_state_picker
 repository: https://github.com/iamevansobeng/country_state_picker
 
 environment:
-  sdk: ">=2.16.1 <4.0.0"
-  flutter: ">=1.17.0"
+  # DropdownButtonFormField.initialValue (used below) first shipped in Flutter 3.35.
+  sdk: ">=3.9.0 <4.0.0"
+  flutter: ">=3.35.0"
 
 dependencies:
   flutter:
@@ -15,8 +16,8 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^1.0.0
+  flutter_lints: ^6.0.0
 
 flutter:
   assets:
-    - lib/utils/
+    - lib/utils/country-state.json

@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 enum CountryGroup { g7, brics, ecowas }
 
 class FilteredExample extends StatefulWidget {
-  const FilteredExample({Key? key}) : super(key: key);
+  const FilteredExample({super.key});
 
   @override
   State<FilteredExample> createState() => _FilteredExampleState();
@@ -98,12 +98,16 @@ class _FilteredExampleState extends State<FilteredExample> {
             countryLabel: Text(
               '${selected['label']} Country',
               style: const TextStyle(
-                  fontWeight: FontWeight.w500, color: Colors.black54),
+                fontWeight: FontWeight.w500,
+                color: Colors.black54,
+              ),
             ),
             stateLabel: const Text(
               'Region / State',
-              style:
-                  TextStyle(fontWeight: FontWeight.w500, color: Colors.black54),
+              style: TextStyle(
+                fontWeight: FontWeight.w500,
+                color: Colors.black54,
+              ),
             ),
             onCountryChanged: (ct) => setState(() {
               country = ct;

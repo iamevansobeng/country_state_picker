@@ -31,4 +31,7 @@ final InputDecoration defaultInputDecoration = InputDecoration(
 );
 
 /// Validator signature used by country and state form fields.
-typedef ValidatorFunction = String Function(String? value);
+///
+/// Receives the selected country or state *name* (or `null` when nothing is
+/// selected). Return an error message, or `null` when the value is valid.
+typedef ValidatorFunction = String? Function(String? value);
