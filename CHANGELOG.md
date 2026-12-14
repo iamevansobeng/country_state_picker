@@ -1,3 +1,10 @@
+## 0.2.1
+
+No code changes.
+
+- Releases are now published to pub.dev automatically from GitHub Actions
+- README: new "Releasing" section
+
 ## 0.2.0
 
 No breaking changes: every existing parameter and callback works as before.
